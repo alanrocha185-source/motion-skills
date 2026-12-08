@@ -1,0 +1,125 @@
+{
+  "skill_name": "earnedits-viral-motion",
+  "benchmark_metrics": {
+    "v1_netflix_editorial_hybrid": {
+      "resolution": [720, 1280],
+      "container_fps": 30,
+      "effective_fps": 15.7,
+      "posterize_time_fps": 15,
+      "median_beat_s": 2.23,
+      "avg_beat_s": 2.49,
+      "whip_burst_pct": 5.8
+    },
+    "v2_copied_clean_3d_ui": {
+      "resolution": [720, 1280],
+      "container_fps": 30,
+      "effective_fps": 27.1,
+      "posterize_time_fps": null,
+      "median_beat_s": 1.63,
+      "avg_beat_s": 2.13,
+      "static_pct": 17.1,
+      "whip_burst_pct": 11.6
+    },
+    "v3_scream_museum_collage": {
+      "resolution": [720, 1280],
+      "container_fps": 30,
+      "effective_fps": 26.3,
+      "posterize_time_fps": null,
+      "median_beat_s": 2.43,
+      "avg_beat_s": 2.81,
+      "subtle_drift_pct": 48.0,
+      "whip_burst_pct": 6.7
+    }
+  },
+  "speed_graph_curves": {
+    "EXPO_OUT_SNAP": {
+      "measured_flow_tail": [13.08, 8.28, 4.74, 3.77, 3.33],
+      "ae_influence_out_in": [10, 88],
+      "css": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "gsap": "expo.out",
+      "duration_s": [0.35, 0.65],
+      "shutter_angle_deg": 180
+    },
+    "AGGRESSIVE_S_WHIP": {
+      "measured_flow_bell": [1.94, 3.75, 7.99, 27.26, 7.19, 2.85],
+      "ae_influence_out_in": [82, 88],
+      "css": "cubic-bezier(0.85, 0, 0.15, 1)",
+      "gsap": "expo.inOut",
+      "duration_s": [0.45, 0.70],
+      "shutter_angle_deg": 240
+    },
+    "SILKY_CAMERA_GLIDE": {
+      "measured_flow_glide": [5.36, 9.96, 16.59, 14.23, 10.37, 7.20],
+      "ae_influence_out_in": [72, 78],
+      "css": "cubic-bezier(0.76, 0, 0.24, 1)",
+      "gsap": "power3.inOut",
+      "duration_s": [0.90, 1.60],
+      "shutter_angle_deg": 180
+    },
+    "PENDULUM_DAMPED": {
+      "angles_deg": [-26, 14, -6, 2, 0],
+      "ae_influence_out_in": [65, 65],
+      "gsap": "elastic.out(1, 0.45)",
+      "duration_s": [1.1, 1.5],
+      "shutter_angle_deg": 180
+    },
+    "MATCH_VELOCITY_EXIT": {
+      "measured_flow_ramp": [2.1, 6.8, 14.7, 15.6],
+      "ae_influence_out_in": [85, 0.1],
+      "css": "cubic-bezier(0.7, 0, 1, 1)",
+      "gsap": "power4.in",
+      "duration_s": [0.20, 0.28],
+      "shutter_angle_deg": 270
+    },
+    "NEVER_DEAD_DRIFT": {
+      "ae_influence_out_in": [0.1, 0.1],
+      "css": "linear",
+      "gsap": "none",
+      "scale_delta_pct": [100, 104],
+      "rot_delta_deg": [-1.2, 1.2]
+    }
+  },
+  "palettes": {
+    "pillar1_editorial_roto": {
+      "brushed_paper": ["#D4D4D3", "#BCBCB8", "#9E9F9A"],
+      "noir_bw": ["#151314", "#3F3D3E", "#676564", "#ACAAA8"],
+      "walnut_newsprint": ["#4F3329", "#664B43", "#A89683", "#CABBAB"],
+      "accents": {
+        "crimson": "#B80008",
+        "mustard_rip": "#E5C21B",
+        "acid_cash_pop": "#A8C91F",
+        "film_black": "#040404"
+      }
+    },
+    "pillar2_clean_3d_ui": {
+      "dark_obsidian_teal": ["#031214", "#0D181D", "#17252C"],
+      "light_apple_ui": ["#FEFEFE", "#EEEEEE", "#F9F9F9", "#1B1B1B"],
+      "sunlit_oak_desk": ["#F0C08F", "#8A7059", "#5F493A", "#231C15"],
+      "accents": {
+        "neon_lime": "#70C80A",
+        "emerald_sparkle": "#18FF73",
+        "forest_matrix": "#11581D",
+        "apple_blue": "#1D98F2",
+        "poster_orange": "#BF5533",
+        "led_red": "#FF4D1A",
+        "comic_yellow": "#FFD400",
+        "notes_caret": "#DABC50"
+      }
+    },
+    "pillar3_museum_collage": {
+      "warm_gallery_wall": ["#20120F", "#352219", "#5F382D", "#956448", "#CA7441"],
+      "terracotta_grid": ["#170601", "#401207", "#611E0C", "#752812"],
+      "wwii_archival_bw": ["#272625", "#56514F", "#8F8C8A", "#C13E2A"],
+      "white_ribbed_gallery": ["#E1E1E1", "#B5B3B2", "#BD482D"],
+      "cutting_mat_green": ["#1A2F29", "#326849", "#4B8A63"],
+      "slate_spotlight_blue": ["#17232D", "#4D636D", "#A6C3CB"],
+      "charcoal_orbit": ["#141512", "#252129", "#241B82", "#5854A6"]
+    }
+  },
+  "typography": {
+    "editorial_serif_italic": "Playfair Display / Instrument Serif / Editorial New Italic (tracking -0.02em)",
+    "bold_grotesk_display": "Inter Black / Helvetica Now Black / Monument Extended (tracking -0.04em)",
+    "apple_ui_system": "SF Pro / Inter Medium & Semibold",
+    "handwritten_marker": "Script + SVG Trim Paths (stroke-dashoffset)"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "style_name": "Clean 3D UI Motion & Kinetic Typography (Apple / Linear / Fintech Standard)",
+  "palettes": {
+    "royal_purple_glass": {
+      "bg_light": ["#FBF8FD", "#F5F0FB", "#ECE4F8"],
+      "bg_mid": ["#692AB9", "#5F26A7", "#532093"],
+      "bg_dark": ["#2A0048", "#220037", "#1C002B"],
+      "accent": ["#832DE7", "#F5E616", "#2BD49E"],
+      "glass_border": "#D8CFE2"
+    },
+    "ice_blue_studio": {
+      "bg_gradient": ["#F3F6FD", "#E3EAFD", "#CFDBFC"],
+      "surface": ["#FFFFFF", "#EEF2FC"],
+      "surface_border": "#DCDDE1",
+      "accent_primary": "#1D63F2",
+      "accent_alert": "#D82E75",
+      "text_dark": "#1B1B1B"
+    },
+    "bento_teal_grid": {
+      "bg_gradient": ["#6399AB", "#3E7EA5", "#274A57", "#11282F"],
+      "grid_line": "rgba(255, 255, 255, 0.08)",
+      "widget_dark": "#050707",
+      "widget_light": "#FAF8F5",
+      "accent_blue": "#397FF5",
+      "accent_green": "#5CE65C",
+      "accent_red": "#E64545"
+    },
+    "minimalist_fintech": {
+      "bg": "#FEFEFE",
+      "card": "#F3F3F3",
+      "card_warm": "#ECEFE8",
+      "wise_green": "#43D60E",
+      "wise_lime": "#A1E472",
+      "wipe_green": "#258002",
+      "imessage_blue": "#0C79F4",
+      "doc_blue": "#0C63F4",
+      "text_dark": "#1F1D22"
+    },
+    "warm_pastel_editorial": {
+      "peach_grid": ["#F6EDE6", "#EDD3C9", "#E6C3B8"],
+      "pink_lilac": ["#F4D2F0", "#F293CB", "#F3B3AD", "#AE8FC4"],
+      "accent_coral": "#E6535B",
+      "text_plum": "#553055"
+    }
+  },
+  "motion_curves": {
+    "snappyExpoOut": {
+      "duration_s": [0.32, 0.55],
+      "ae_influence_out_in": [10, 88],
+      "css": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "gsap": "expo.out"
+    },
+    "aggressiveSCurve": {
+      "duration_s": [0.55, 0.75],
+      "ae_influence_out_in": [82, 85],
+      "css": "cubic-bezier(0.85, 0, 0.15, 1)",
+      "gsap": "expo.inOut"
+    },
+    "silkyCameraGlide": {
+      "duration_s": [1.1, 1.8],
+      "ae_influence_out_in": [72, 78],
+      "css": "cubic-bezier(0.76, 0, 0.24, 1)",
+      "gsap": "power3.inOut"
+    },
+    "elasticPop": {
+      "duration_s": [0.45, 0.75],
+      "overshoot_scale": 1.05,
+      "ae_influence_out_in": [15, 78],
+      "css": "cubic-bezier(0.22, 1.25, 0.36, 1)",
+      "gsap": "back.out(1.4)"
+    },
+    "whipOut": {
+      "duration_s": [0.22, 0.35],
+      "ae_influence_out_in": [85, 0],
+      "css": "cubic-bezier(0.7, 0, 1, 1)",
+      "gsap": "power4.in"
+    },
+    "explosiveWipe": {
+      "duration_s": [0.20, 0.28],
+      "shutter_angle_deg": 240,
+      "ae_influence_out_in": [15, 90],
+      "css": "cubic-bezier(0.12, 1, 0.22, 1)",
+      "gsap": "power4.out"
+    }
+  }
+}
