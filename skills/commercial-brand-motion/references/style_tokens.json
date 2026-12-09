@@ -1,0 +1,154 @@
+{
+  "skill_name": "commercial-brand-motion",
+  "benchmark_metrics": {
+    "v1_latam_aviation_ui": {
+      "resolution": [720, 1280],
+      "container_fps": 29.97,
+      "active_effective_fps": 24.3,
+      "beats_count": 18,
+      "median_beat_s": 1.01,
+      "active_motion_pct": 72.0,
+      "whip_burst_pct": 15.7,
+      "audio_transients": 40
+    },
+    "v2_ifood_delivery_continuity": {
+      "resolution": [720, 1280],
+      "container_fps": 24.0,
+      "active_effective_fps": 17.8,
+      "beats_count": 13,
+      "median_beat_s": 1.16,
+      "active_motion_pct": 69.8,
+      "whip_burst_pct": 23.0,
+      "audio_transients": 35
+    },
+    "v3_mercadopago_fintech_3d": {
+      "resolution": [720, 1280],
+      "container_fps": 30.0,
+      "active_effective_fps": 25.7,
+      "beats_count": 26,
+      "median_beat_s": 0.83,
+      "active_motion_pct": 77.9,
+      "whip_burst_pct": 9.6,
+      "audio_transients": 44
+    },
+    "v4_havaianas_product_roto": {
+      "resolution": [720, 1280],
+      "container_fps": 30.0,
+      "active_effective_fps": 24.3,
+      "beats_count": 17,
+      "median_beat_s": 0.80,
+      "active_motion_pct": 70.1,
+      "whip_burst_pct": 10.6,
+      "audio_transients": 33
+    },
+    "v5_mcdonalds_crave_kinetic": {
+      "resolution": [720, 1280],
+      "container_fps": 30.0,
+      "active_effective_fps": 28.6,
+      "beats_count": 16,
+      "median_beat_s": 1.05,
+      "active_motion_pct": 89.5,
+      "whip_burst_pct": 21.6,
+      "audio_transients": 38
+    }
+  },
+  "speed_graph_curves": {
+    "EXPO_OUT_SNAP": {
+      "measured_flow_tail": [0.1, 14.2, 91.9, 47.1, 22.4, 18.0],
+      "ae_influence_out_in": [10, 88],
+      "css": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "gsap": "expo.out",
+      "duration_s": [0.30, 0.55],
+      "shutter_angle_deg": 180
+    },
+    "AGGRESSIVE_S_CURVE": {
+      "measured_flow_bell": [10.3, 14.3, 17.6, 20.8, 17.7, 12.8, 8.1, 1.1],
+      "ae_influence_out_in": [82, 86],
+      "css": "cubic-bezier(0.85, 0, 0.15, 1)",
+      "gsap": "expo.inOut",
+      "duration_s": [0.40, 0.65],
+      "shutter_angle_deg": 240
+    },
+    "SILKY_CAMERA_TRACK": {
+      "measured_flow_glide": [9.6, 15.1, 15.4, 18.0, 35.0, 14.1, 13.5, 11.3],
+      "ae_influence_out_in": [72, 78],
+      "css": "cubic-bezier(0.76, 0, 0.24, 1)",
+      "gsap": "power3.inOut",
+      "duration_s": [0.80, 1.50],
+      "shutter_angle_deg": 180
+    },
+    "MATCH_VELOCITY_EXIT": {
+      "measured_flow_ramp": [4.4, 3.8, 4.7, 10.8, 16.9, 8.9],
+      "ae_influence_out_in": [86, 0.1],
+      "css": "cubic-bezier(0.7, 0, 1, 1)",
+      "gsap": "power4.in",
+      "duration_s": [0.18, 0.28],
+      "shutter_angle_deg": 270
+    },
+    "ELASTIC_PRODUCT_POP": {
+      "overshoot_scale": 1.08,
+      "ae_influence_out_in": [15, 75],
+      "css": "cubic-bezier(0.22, 1.35, 0.36, 1)",
+      "gsap": "back.out(1.6)",
+      "duration_s": [0.35, 0.55],
+      "shutter_angle_deg": 180
+    },
+    "CONTINUOUS_MARQUEE": {
+      "ae_influence_out_in": [0.1, 0.1],
+      "css": "linear",
+      "gsap": "none",
+      "shutter_angle_deg": 120
+    }
+  },
+  "reference_brand_palettes": {
+    "latam_aviation_tech": {
+      "clean_canvas": "#F5F6F6",
+      "deep_indigo": "#0E0342",
+      "royal_violet": "#1C0A77",
+      "crimson_accent": "#DF0F49",
+      "plum_mid": "#400C4B",
+      "sky_live": "#479AC7"
+    },
+    "ifood_vibrant_delivery": {
+      "brand_red": "#D9172C",
+      "deep_burgundy": "#7D0614",
+      "warm_cream": "#ECE6DF",
+      "golden_yellow": "#E9B102",
+      "electric_magenta": "#DB25A2",
+      "dark_ink": "#3E3636"
+    },
+    "mercadopago_fintech_pop": {
+      "mercado_yellow": "#FBE200",
+      "electric_indigo": "#0B01AF",
+      "sky_cyan": "#198EE9",
+      "vivid_cyan": "#00B9FC",
+      "clean_white": "#F8F8FD",
+      "matte_card_black": "#221C23"
+    },
+    "havaianas_tropical_summer": {
+      "studio_offwhite": "#EFEFEF",
+      "sand_warm": "#D9CBB8",
+      "brand_red": "#D6192C",
+      "tropical_turquoise": "#1C9EBF",
+      "sun_yellow": "#F5B700",
+      "hot_magenta": "#D8128B",
+      "mint_shockwave": "#4BD6B5",
+      "cobalt_blue": "#113799"
+    },
+    "mcdonalds_crave_bold": {
+      "brand_red": "#C90707",
+      "deep_red": "#A60404",
+      "smokehouse_espresso": "#4B0B0B",
+      "golden_arches": "#EDAD34",
+      "cream_white": "#EDE6E4",
+      "toasted_amber": "#CE8532"
+    }
+  },
+  "typography_systems": {
+    "bold_commercial_sans": "Plus Jakarta Sans ExtraBold / Montserrat Black / Inter Black (tracking -0.03em, line-height 0.95–1.05)",
+    "kinetic_marquee_wall": "Alternating Filled + 2px Stroke Outline rows, tilted -8deg to -12deg, opposite linear horizontal drift",
+    "circular_ring_marquee": "SVG textPath / AE Path Options concentric rings rotating in opposing CW/CCW directions",
+    "rolling_odometer": "tabular-nums lining-nums + vertical directional motion blur during peak roll speed",
+    "ui_system_cards": "SF Pro / Inter Medium & Semibold with subtle 24px soft shadow and 16–24px border-radius"
+  }
+}
