@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Idempotent setup for documentary-collage-motion skill environment (.venv Python 3.12 + BiRefNet)
+# Idempotent setup for 03-vox-documentario-papel skill environment (.venv Python 3.12 + BiRefNet)
 set -euo pipefail
 
 PROJECT_DIR="${1:-.}"

@@ -77,7 +77,7 @@ Before spending time on full MP4 render:
    ```
 2. Run automated Optical Flow + 24-frame MP4 verification:
    ```powershell
-   python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\qa_verify_video.py --input <project_dir>/out_master_30fps.mp4 --outdir <project_dir>/audit/final_qa
+   python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\qa_verify_video.py --input <project_dir>/out_master_30fps.mp4 --outdir <project_dir>/audit/final_qa
    ```
 3. Visually inspect `audit/final_qa/qa_contact_sheet.jpg` via `read_file` and score against the **Self-Approval Rubric (Pass requires >= 8.5/10 on every axis & 0 critical flaws)**:
    - **Originalidade Visual (Anti-Clone):** Fresh palette, typography, and metaphors distinct from prior references?

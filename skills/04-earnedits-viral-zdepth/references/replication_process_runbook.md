@@ -7,7 +7,7 @@ This runbook captures the **exact repeatable engineering workflow** for decoding
 ## Stage 1 — Forensic Reference Extraction (When Absorbing New Videos)
 1. **Run Forensic Analyzer (`v2.0`) at `6 fps`:**
    ```powershell
-   python C:\Users\alan2\.gemini\config\skills\earnedits-viral-motion\scripts\analyze_reference_video.py --inputs ref1.mp4 ref2.mp4 --outdir ./scratch/ref_analysis --sheet-fps 6
+   python C:\Users\alan2\.gemini\config\skills\04-earnedits-viral-zdepth\scripts\analyze_reference_video.py --inputs ref1.mp4 ref2.mp4 --outdir ./scratch/ref_analysis --sheet-fps 6
    ```
    - Outputs `sheet_01.jpg ... sheet_NN.jpg` (6×4 timestamped grids every `0.167s` so 5–6 frame whips, rack-focuses, and color flips are never missed).
    - Outputs `curves_and_palettes.json` with:
@@ -38,11 +38,11 @@ This runbook captures the **exact repeatable engineering workflow** for decoding
 Run `cutout_and_roto.py` **sequentially on CPU** (`CPUExecutionProvider`, never run two `rembg` processes concurrently):
 1. **Still Cutouts (hands, portraits, buildings, props, frames):**
    ```powershell
-   python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\cutout_and_roto.py cutout --input in.jpg --output out_cut.png --model birefnet-general --erode 1 --shadow
+   python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\cutout_and_roto.py cutout --input in.jpg --output out_cut.png --model birefnet-general --erode 1 --shadow
    ```
 2. **Video Rotoscoping (Behind-Subject Text, Logos Behind Hand, 3D Ribbon Wrap):**
    ```powershell
-   python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\cutout_and_roto.py roto --input clip.mp4 --outdir ./roto_out --model u2net_human_seg --erode 1 --temporal-window 3
+   python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\cutout_and_roto.py roto --input clip.mp4 --outdir ./roto_out --model u2net_human_seg --erode 1 --temporal-window 3
    ```
 3. **4 Proven Rotoscoping Architectures:**
    - *Behind-Subject Text Sandwich:* `BG Noir (Z0)` → `Kinetic Serif/Grotesk (Z1)` → `Roto Subject (Z2)`.

@@ -1,5 +1,5 @@
 ---
-name: earnedits-viral-motion
+name: 04-earnedits-viral-zdepth
 description: >-
   Replicates the viral EarnEdits & 2.5D Documentary Collage 9:16 motion editing styles
   decoded frame-by-frame across 6 benchmark videos: Editorial Rotoscoping (15fps Hybrid),
@@ -56,7 +56,7 @@ Before authoring beats, consult:
 ### Phase 0 — (Optional) Decode Any New Reference Video Frame-by-Frame
 When the user supplies new reference videos to absorb, run the `v2.0` forensic analyzer (6fps sheets + automatic cadence classification + step-hold histogram + per-5s effective FPS + Optical Flow vectors + 1Hz HEX palettes):
 ```powershell
-python C:\Users\alan2\.gemini\config\skills\earnedits-viral-motion\scripts\analyze_reference_video.py --inputs video1.mp4 video2.mp4 --outdir ./ref_analysis --sheet-fps 6
+python C:\Users\alan2\.gemini\config\skills\04-earnedits-viral-zdepth\scripts\analyze_reference_video.py --inputs video1.mp4 video2.mp4 --outdir ./ref_analysis --sheet-fps 6
 ```
 Inspect **all** generated `sheet_XX.jpg` contact sheets via `read_file` and read `curves_and_palettes.json` to lock cadence mode (`A/B/C/D`), Speed-Graph velocity peaks, cut timings, luminance rhythm, and HEX palettes.
 
@@ -71,21 +71,21 @@ Inspect **all** generated `sheet_XX.jpg` contact sheets via `read_file` and read
 2. Present the Editing Plan in a scannable 6-column table (`BEAT | TEMPO | DURAÇÃO | NARRAÇÃO | CENÁRIO & PALETA | MOVIMENTO & TRANSIÇÃO`) ensuring luminance contrast between adjacent beats and 1–4 punchy words per visual beat.
 
 ### Phase 2 — Precision Cutouts, Video Rotoscoping & Asset Prep
-Use [cutout_and_roto.py](../../clean-3d-ui-motion/scripts/cutout_and_roto.py) sequentially on CPU (`providers=["CPUExecutionProvider"]`, never run concurrent `rembg` processes):
+Use [cutout_and_roto.py](../../01-ui-apps-bento-3d/scripts/cutout_and_roto.py) sequentially on CPU (`providers=["CPUExecutionProvider"]`, never run concurrent `rembg` processes):
 - **Still Cutouts (portraits, hands with brush/pen, props, phones, planes):**
   ```powershell
-  python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\cutout_and_roto.py cutout --input asset.jpg --output asset_cut.png --model birefnet-general --erode 1 --shadow
+  python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\cutout_and_roto.py cutout --input asset.jpg --output asset_cut.png --model birefnet-general --erode 1 --shadow
   ```
 - **Video Rotoscoping (for Behind-Subject Text & Selective Color Pop):**
   ```powershell
-  python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\cutout_and_roto.py roto --input clip.mp4 --outdir ./roto_out --model u2net_human_seg --erode 1 --temporal-window 3
+  python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\cutout_and_roto.py roto --input clip.mp4 --outdir ./roto_out --model u2net_human_seg --erode 1 --temporal-window 3
   ```
 - **Validation Gate 1:** Visually inspect every `*_qa_checkerboard.jpg` with `read_file` before compositing.
 
 ### Phase 3 — Build in After Effects (MCP) or HyperFrames + GSAP
 - **Engine A — Adobe After Effects (Editable `.aep`):**
   1. Check `ae_health` via `after-effects` MCP.
-  2. Include [ae_motion_lib.jsx](../../clean-3d-ui-motion/scripts/ae_motion_lib.jsx) for Speed-Graph easing (`applyCurve`), 3D Camera Drift + DoF (`setup3DCameraDrift`), and `enableMotionBlur(comp, 180)`.
+  2. Include [ae_motion_lib.jsx](../../01-ui-apps-bento-3d/scripts/ae_motion_lib.jsx) for Speed-Graph easing (`applyCurve`), 3D Camera Drift + DoF (`setup3DCameraDrift`), and `enableMotionBlur(comp, 180)`.
   3. Build modular pre-comps per beat using recipes in [references/ae_and_gsap_recipes.md](./references/ae_and_gsap_recipes.md) (Portal Zoom-Through, Double-Door Push-Through, Behind-Subject Roto Sandwich, Sky-Cutout Behind-Building, B&W Roto Hand + Giant Passing Logos, 3D Figure-8 Ribbon Wrap, Single-Stage Warm↔Cold Color Flip, Selective Color Pop Flicker, Whip-Pan Diorama, Match-Scale UI Pullback, Unrolling Scroll UI).
   4. Apply `Posterize Time` strictly by target mode: **Mode A** (`15 fps` master), **Mode B** (none — `30 fps` silky), **Mode C** (`12 fps` master over 30fps blur), **Mode D** (`12 fps` inside diorama precomps + native `30 fps` for sparkles, ribbons & UI outro).
 - **Engine B — HyperFrames + GSAP (Deterministic MP4):**
@@ -97,9 +97,9 @@ Use [cutout_and_roto.py](../../clean-3d-ui-motion/scripts/cutout_and_roto.py) se
 Pair every physical beat with tactile audio punctuation: paper/tape rip, shutter click, subtle mechanical typing, whoosh aligned to `AGGRESSIVE_S_WHIP` velocity peaks, soft bass thud on `EXPO_OUT_SNAP` landings, and subtle film grain/dust overlay (`opacity 6–12%`).
 
 ### Phase 5 — Mandatory Frame-by-Frame QA Gate (Never Skip)
-Before delivering any render, run [qa_verify_video.py](../../clean-3d-ui-motion/scripts/qa_verify_video.py) on the exported MP4:
+Before delivering any render, run [qa_verify_video.py](../../01-ui-apps-bento-3d/scripts/qa_verify_video.py) on the exported MP4:
 ```powershell
-python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\qa_verify_video.py --input render_final.mp4 --outdir ./qa_out
+python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\qa_verify_video.py --input render_final.mp4 --outdir ./qa_out
 ```
 Inspect `qa_contact_sheet.jpg` via `read_file` and confirm:
 - Zero cutout halos or rotoscoping flicker;

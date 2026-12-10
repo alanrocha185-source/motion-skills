@@ -1,5 +1,5 @@
 ---
-name: documentary-collage-motion
+name: 03-vox-documentario-papel
 description: >-
   Creates studio-grade 9:16 documentary mixed-media collage motion graphics videos
   (HyperFrames + GSAP Speed-Graph physical entrances + Speed-Blur Seam Law + 35mm

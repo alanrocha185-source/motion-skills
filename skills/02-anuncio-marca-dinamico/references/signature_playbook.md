@@ -46,7 +46,7 @@ Instead of copying any single reference brand's colors or layouts, our signature
 - Source crisp high-resolution product/environment photography (via local assets, stock, Blender PBR render, or Gemini Image Generation).
 - Run sequential CPU matting (`isnet-general-use` or `birefnet-general` with `--erode 1`, **never run concurrent `rembg` processes**):
   ```powershell
-  python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\cutout_and_roto.py cutout --input hero.jpg --output assets/hero_cutout.png --model isnet-general-use --erode 1
+  python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\cutout_and_roto.py cutout --input hero.jpg --output assets/hero_cutout.png --model isnet-general-use --erode 1
   ```
 - **Windows Unicode Path Rule:** Never pass paths containing accents (e.g., `Área de Trabalho`) to `cv2.imread()`/`cv2.imwrite()`. Always load/save images via `PIL.Image` + `numpy`, then run `cv2.distanceTransform` in memory.
 - Generate the padded Euclidean distance map (`assets/hero_distmap.png`, `680×480` or proportional, `420px` padding, normalized `0..255`).

@@ -1,5 +1,5 @@
 ---
-name: commercial-brand-motion
+name: 02-anuncio-marca-dinamico
 description: >-
   Replicates the viral 9:16 Commercial Brand Motion Graphics style decoded frame-by-frame
   from 5 benchmark brand spots (LATAM, iFood, Mercado Pago, Havaianas, McDonald's / Leandro
@@ -57,7 +57,7 @@ Before building any edit, consult:
 ### Phase 0 — (Optional) Decode New Commercial Reference Videos
 To extract inner-canvas palettes, active effective FPS, Speed-Graph curves, and transition strips from any new reference MP4 (including Reels inside a laptop/device frame), run:
 ```powershell
-python C:\Users\alan2\.gemini\config\skills\commercial-brand-motion\scripts\analyze_brand_reference.py --input ref.mp4 --outdir ./ref_analysis --roi 0.28,0.16,0.72,0.72
+python C:\Users\alan2\.gemini\config\skills\02-anuncio-marca-dinamico\scripts\analyze_brand_reference.py --input ref.mp4 --outdir ./ref_analysis --roi 0.28,0.16,0.72,0.72
 ```
 *(Omit `--roi` for full-bleed 9:16 videos.)* Inspect `sheet_*.jpg` and `transition_strips.jpg` via `read_file`.
 
@@ -66,21 +66,21 @@ python C:\Users\alan2\.gemini\config\skills\commercial-brand-motion\scripts\anal
 2. Present the Editing Plan in a scannable 6-column table (`BEAT | TEMPO | DURAÇÃO | COPY / LOCUÇÃO | CENÁRIO & PALETA | MOVIMENTO & TRANSIÇÃO`) with **`0.8s–1.4s` beats**, explicit physical continuity chains, and zero static holds.
 
 ### Phase 2 — Halo-Free Cutouts & Flicker-Free Video Rotoscoping
-Run [cutout_and_roto.py](../clean-3d-ui-motion/scripts/cutout_and_roto.py) **sequentially on CPU** (`providers=["CPUExecutionProvider"]`, never run concurrent `rembg` processes):
+Run [cutout_and_roto.py](../01-ui-apps-bento-3d/scripts/cutout_and_roto.py) **sequentially on CPU** (`providers=["CPUExecutionProvider"]`, never run concurrent `rembg` processes):
 - **Hero Product / Multi-Layer Ingredient Cutout:**
   ```powershell
-  python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\cutout_and_roto.py cutout --input product.jpg --output product_cut.png --model birefnet-general --erode 1 --shadow
+  python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\cutout_and_roto.py cutout --input product.jpg --output product_cut.png --model birefnet-general --erode 1 --shadow
   ```
 - **Video Rotoscoping (Behind-Subject Text & BG Color-Wipes):**
   ```powershell
-  python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\cutout_and_roto.py roto --input clip.mp4 --outdir ./roto_out --model u2net_human_seg --erode 1 --temporal-window 3
+  python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\cutout_and_roto.py roto --input clip.mp4 --outdir ./roto_out --model u2net_human_seg --erode 1 --temporal-window 3
   ```
 - **QA Gate 1:** Inspect every `*_qa_checkerboard.jpg` with `read_file` before compositing (zero opaque boxes, zero white fringes).
 
 ### Phase 3 — Build in After Effects (MCP) or HyperFrames + GSAP
 - **Engine A — Adobe After Effects (Editable `.aep` via `after-effects` MCP):**
   1. Check `ae_health`.
-  2. Include [ae_motion_lib.jsx](../clean-3d-ui-motion/scripts/ae_motion_lib.jsx) for `applySpeedGraph()`, `enableMotionBlur(comp, 180)`, and `setup3DCameraDrift()`.
+  2. Include [ae_motion_lib.jsx](../01-ui-apps-bento-3d/scripts/ae_motion_lib.jsx) for `applySpeedGraph()`, `enableMotionBlur(comp, 180)`, and `setup3DCameraDrift()`.
   3. Build modular pre-comps per beat using [references/ae_and_gsap_recipes.md](./references/ae_and_gsap_recipes.md) (Rotoscoped BG Wipe, 3D iPhone Macro Track, Silhouette Contour Echo, Product Track-Matte Portal, 2×2 Bento Pullback, Pill-to-Fullscreen Morph, Trim Paths Logo Assembly).
 - **Engine B — HyperFrames / HTML5 + GSAP (Deterministic 30/60fps MP4):**
   1. Configure `data-motion-blur="on"`, `data-fps="30"` (or `"60"`), `data-width="720"`, `data-height="1280"`, `perspective: 1200px`.
@@ -96,9 +96,9 @@ Layer crisp, tactile SFX synced to every kinetic peak (avg 1 transient every `0.
 - Deep sub-thud on hero product landings & final logo lockup.
 
 ### Phase 5 — Mandatory Frame-by-Frame Post-Render QA (Never Skip)
-Run [qa_verify_video.py](../clean-3d-ui-motion/scripts/qa_verify_video.py) on the exported MP4:
+Run [qa_verify_video.py](../01-ui-apps-bento-3d/scripts/qa_verify_video.py) on the exported MP4:
 ```powershell
-python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\qa_verify_video.py --input render_final.mp4 --outdir ./qa_out
+python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\qa_verify_video.py --input render_final.mp4 --outdir ./qa_out
 ```
 Inspect `qa_contact_sheet.jpg` via `read_file` and confirm:
 - Zero cutout halos or rotoscoping edge flicker;

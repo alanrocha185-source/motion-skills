@@ -1,12 +1,15 @@
 # Motion Skills — Studio 9:16 (Antigravity, Claude Code, Cursor, Codex & Outras IAs)
 
-Coleção de **4 Skills** profissionais para produção de vídeos verticais 9:16 (HyperFrames / GSAP / Three.js / After Effects / Blender / Python):
+Coleção de **4 Skills** profissionais com nomenclatura direta para produção de vídeos verticais 9:16 (HyperFrames / GSAP / Three.js / After Effects / Blender / Python):
 
-1. **`clean-3d-ui-motion`** — Clean 3D UI Motion Graphics, Bento Grid 3D, Liquid Glass UI, SaaS/Fintech showcases, Kinetic Typography e rotoscopia/cutouts limpos (60fps/30fps com motion blur real).
-2. **`earnedits-viral-motion`** — Replicação do estilo viral **EarnEdits** (Colagem Documental + Rotoscopia híbrida 15fps, Clean 3D UI Dark/Light 30fps e Museum Collage 3D Studio Lighting), curvas Speed-Graph, Selective Color Pop e análise frame a frame.
-3. **`documentary-collage-motion`** — Engine de colagem mista documental 9:16 (Vox / EarnEdits / Hedy Lamarr / History of Money): entradas físicas, Speed-Blur Seam Law, rotoscopia 35mm, props PBR em Blender, transições Torn-Paper Rip & Hollow Portal e QA visual em 3 Gates.
-   > *Créditos*: Baseada no repositório original [`99phx/documentary-collage-motion`](https://github.com/99phx/documentary-collage-motion) (Licença MIT — Paul Dantas).
-4. **`commercial-brand-motion`** — Motion graphics comercial 9:16 + estilo autoral **Kinetic Tactile 3D**: curvas Speed-Graph medidas em 30fps/24fps, hardware e objetos 3D reais em **Three.js WebGL PBR** com órbitas laterais e `toneMapped: false`, ondas de contorno da silhueta por mapa euclidiano de distância (`cv2.distanceTransform` + LUT), recortes sem halo (`ISNet`), motion blur direcional SVG, matriz anti-clone em 5 eixos e auto-auditoria visual de 6 critérios.
+| # | Pasta / Nome da Skill | Tipo de Vídeo que Produz | Referências / Estilo |
+| :-: | :--- | :--- | :--- |
+| **01** | **`01-ui-apps-bento-3d`** | **UI, Apps, SaaS, Fintech & Bento Grids 3D** (`60fps`/`30fps` com *Liquid Glass*, *Mind-Maps* isométricos, tipografia cinética e recortes/rotoscopia limpos). | Apple, Linear, Wise, NatDemy, GatesFX |
+| **02** | **`02-anuncio-marca-dinamico`** | **Comerciais & Anúncios Rápidos de Marca** (`24/30fps`, cortes de `0.8s–1.16s`, objetos 3D reais em *Three.js PBR*, continuidade física, *echo waves* de silhueta e 18 transições *morph*). | LATAM, iFood, Mercado Pago, Havaianas, McDonald's |
+| **03** | **`03-vox-documentario-papel`** | **Documentário de Colagem Tátil & Papel (Estilo Vox)**: jornais rasgados, livros contábeis, mão com caneta riscando caminho SVG ao vivo, carimbos, balanças 3D (Blender PBR), arquivos 35mm P&B e rasgo de papel (`10fps` CRT / `12fps` Pergaminho). | Vox (*Explained* / *America*), Hedy Lamarr, History of Money, Zipper |
+| **04** | **`04-earnedits-viral-zdepth`** | **Shorts Virais & Dioramas 2.5D com Profundidade Z**: 4 planos ópticos (`Z0–Z3` com *bokeh* na lente), rotoscopia (texto/logos atrás do sujeito e fita neon 3D), viradas dramáticas de cor e análise forense frame a frame (`12fps`, `15fps`, `30fps` ou híbrido). | EarnEdits (*Mona Lisa*, *Sequoia*, *The Odyssey*, *Netflix*, *The Scream*) |
+
+> *Créditos da skill `03-vox-documentario-papel`*: Baseada no repositório original [`99phx/documentary-collage-motion`](https://github.com/99phx/documentary-collage-motion) (Licença MIT — Paul Dantas).
 
 ---
 
@@ -34,11 +37,13 @@ cd motion-skills
 chmod +x install.sh && ./install.sh
 ```
 
+*(Os instaladores removem automaticamente os nomes antigos caso já existam na máquina, evitando duplicidade.)*
+
 ---
 
 ## Instalação Manual por Plataforma
 
-Basta copiar as pastas dentro de `skills/` (`clean-3d-ui-motion`, `earnedits-viral-motion`, `documentary-collage-motion`, `commercial-brand-motion`) para o diretório de skills da sua IA:
+Basta copiar as pastas dentro de `skills/` (`01-ui-apps-bento-3d`, `02-anuncio-marca-dinamico`, `03-vox-documentario-papel`, `04-earnedits-viral-zdepth`) para o diretório de skills da sua IA:
 
 | IA / Ferramenta | Caminho Global (todos os projetos) | Caminho Local (apenas 1 projeto) |
 | :--- | :--- | :--- |
@@ -59,23 +64,23 @@ motion-skills/
 ├── install.ps1
 ├── install.sh
 └── skills/
-    ├── clean-3d-ui-motion/
+    ├── 01-ui-apps-bento-3d/
     │   ├── SKILL.md
     │   ├── references/
     │   └── scripts/
-    ├── earnedits-viral-motion/
+    ├── 02-anuncio-marca-dinamico/
     │   ├── SKILL.md
     │   ├── references/
     │   └── scripts/
-    ├── commercial-brand-motion/
+    ├── 03-vox-documentario-papel/
+    │   ├── LICENSE
     │   ├── SKILL.md
+    │   ├── agents/
     │   ├── references/
+    │   ├── rules/
     │   └── scripts/
-    └── documentary-collage-motion/
-        ├── LICENSE
+    └── 04-earnedits-viral-zdepth/
         ├── SKILL.md
-        ├── agents/
         ├── references/
-        ├── rules/
         └── scripts/
 ```

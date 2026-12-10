@@ -1,5 +1,5 @@
 ---
-name: clean-3d-ui-motion
+name: 01-ui-apps-bento-3d
 description: >-
   Creates studio-grade 9:16 Clean 3D UI Motion Graphics, SaaS/Fintech showcases,
   Apple Bento Grid 3D animations, Liquid Glass UI, Kinetic Typography, and clean
@@ -66,11 +66,11 @@ Run [scripts/cutout_and_roto.py](./scripts/cutout_and_roto.py) (uses local Pytho
 
 - **Static product / photo cutout (with defringe + optional contact shadow + checkerboard QA)**:
   ```powershell
-  python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\cutout_and_roto.py cutout --input foto.jpg --output out_cutout.png --model birefnet-general --erode 1 --shadow
+  python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\cutout_and_roto.py cutout --input foto.jpg --output out_cutout.png --model birefnet-general --erode 1 --shadow
   ```
 - **Video rotoscoping (person/object with 3-frame temporal alpha smoothing → PNG RGBA + ProRes 4444 `.mov`)**:
   ```powershell
-  python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\cutout_and_roto.py roto --input video.mp4 --outdir ./roto_out --model u2net_human_seg --erode 1 --temporal-window 3
+  python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\cutout_and_roto.py roto --input video.mp4 --outdir ./roto_out --model u2net_human_seg --erode 1 --temporal-window 3
   ```
 - Visually inspect the generated `*_qa_checkerboard.png` via `read_file` before compositing.
 
@@ -92,7 +92,7 @@ Choose based on the user's preference (or combine both):
 ### Step 4: Mandatory Frame-by-Frame QA Before Delivery
 Never deliver a render without inspecting it! Run [scripts/qa_verify_video.py](./scripts/qa_verify_video.py) on the rendered MP4:
 ```powershell
-python C:\Users\alan2\.gemini\config\skills\clean-3d-ui-motion\scripts\qa_verify_video.py --input render_final.mp4 --outdir ./qa_out
+python C:\Users\alan2\.gemini\config\skills\01-ui-apps-bento-3d\scripts\qa_verify_video.py --input render_final.mp4 --outdir ./qa_out
 ```
 Inspect the generated `qa_contact_sheet.jpg` with `read_file` and verify:
 - Zero harsh/default-easing pops or flat unlit frames
