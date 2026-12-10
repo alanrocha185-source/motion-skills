@@ -31,11 +31,15 @@ Before writing a single line of code or opening After Effects, lock a **Brand-Ne
 
 ---
 
-## Step 3 — Generate & Visually Inspect Tactile Assets (Asset Gate)
-Never use flat unlit CSS solids as backgrounds. Generate high-resolution tactile textures and clean cutouts in `assets/`:
-- **Procedural/Photographic Surfaces (`PIL + NumPy + OpenCV`):** Wood grain stretched along natural fiber axis (`sigmaX=1.2, sigmaY=6.0`), architectural paper fiber, soft window-blind gobo shadows, dark studio vignette with bokeh orbs, fine 35mm dust overlay (`mix-blend-mode: screen`).
-- **Cutouts & Video Rotoscoping (`cutout_and_roto.py`):** Run `birefnet-general` (stills) or `u2net_human_seg` (`--temporal-window 3`, video) sequentially on CPU.
-- **MANDATORY CHECK:** Inspect every generated background texture and `*_qa_checkerboard.jpg` with `read_file` BEFORE coding scenes. Regenerate any texture that looks artificial or noisy.
+## Step 3 — Generate & Visually Inspect Tactile Assets (Asset Gate — Zero-Ghost Laws)
+Never use flat unlit CSS solids as backgrounds, and NEVER violate these **4 Hard-Won VFX Compositing Laws**:
+1. **True Empty Plate Law (Zero Double-Head / Zero Ghost Silhouette):** Whenever a hero cutout (`Z2`) moves, scales, or articulates independently from its background (`Z0`), **`Z0` MUST be a 100% empty background with the subject completely removed** (via Gemini Image Edit `gemini-nano-banana-2.1` or clean studio generation). NEVER stack a moving cutout on top of a plate that still has that subject baked into it!
+2. **Studio-Clean `Z3` Bokeh Law (Zero Diff-Holes / Zero Cartoon Blobs):** NEVER draw geometric shapes (`ImageDraw`) OR use noisy frame-differencing on already-blurred footage to extract foreground pedestrians or clapping/pointing crowd hands. Always generate crisp photorealistic `Z3` assets on a **pure flat `#FFFFFF` studio background**, cut cleanly with `isnet-general-use` (`--erode 1`), verify zero halo on checkerboard, and **ONLY THEN apply real CSS optical lens blur (`filter: blur(5–8.5px)`) + scene lighting tint**.
+3. **Articulated Living Character Law:** Avoid dead cardboard stills. Split hero cutouts cleanly with feathered joint overlaps (torso + head pivoted at neck + arm/prop pivoted at shoulder, or 2-state alternating hands for applause) so characters exhibit subtle, lifelike head nods, arm gestures, and breathing.
+4. **Spotless Text-Free Plate Law:** Never composite new typography over partially-erased caption bars or residual text ghosts. Use Gemini Image Edit (`gemini-nano-banana-2.1`) to cleanly reconstruct backgrounds when removing text, and inspect **100% of empty plates and `*_qa_checkerboard.jpg` sheets via `read_file` BEFORE coding any scene**.
+
+- **Cutouts & Video Rotoscoping (`cutout_and_roto.py`):** Run `isnet-general-use` (stills on pure white/green) or `u2net_human_seg` (`--temporal-window 3`, video) sequentially on CPU (`CPUExecutionProvider`).
+- **Audio & HyperFrames Compatibility:** Always export/embed audio as `.m4a` or `.wav` (never raw `.mp4` inside `<audio>`) to avoid HTTP 422 in HyperFrames dev/render server, and always add `immediateRender: false` on every repeated `tl.fromTo()` targeting the same camera or rig after its initial tween.
 
 ---
 

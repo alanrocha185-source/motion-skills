@@ -1,8 +1,9 @@
 """
-EarnEdits Viral Motion — Forensic Reference Video Analyzer.
-Extracts 4fps timestamped contact sheets, HSV scene cuts, K-Means HEX palettes,
-Farneback Optical Flow velocity windows, effective FPS (posterize detection),
-and Laplacian sharpness stats from one or more reference MP4 videos.
+EarnEdits Viral Motion — Forensic Reference Video Analyzer (v2.0).
+Extracts 6fps timestamped contact sheets, HSV scene cuts, K-Means 1Hz HEX palettes,
+Farneback Optical Flow velocity windows & directional vectors, step-hold histograms,
+per-5s effective FPS (detecting 12fps Post-Blur, 15fps Hybrid, 30fps Silky, and
+Selective Mixed Cadence), audio metadata, and Laplacian sharpness stats.
 
 Usage:
   python analyze_reference_video.py --inputs ref1.mp4 ref2.mp4 --outdir ./ref_analysis
@@ -17,7 +18,26 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 
-def analyze_video(path: Path, out_root: Path, sheet_fps: int = 4) -> dict:
+def classify_cadence(eff_fps: float, hold_hist: dict, win_fps: list) -> str:
+    total_steps = sum(hold_hist.values()) or 1
+    h1_ratio = hold_hist.get(1, 0) / total_steps
+    h2_ratio = hold_hist.get(2, 0) / total_steps
+    h3_ratio = hold_hist.get(3, 0) / total_steps
+    fps_vals = [w["eff_fps"] for w in win_fps if w["eff_fps"] > 5.0]
+    fps_spread = (max(fps_vals) - min(fps_vals)) if len(fps_vals) >= 2 else 0.0
+
+    if h1_ratio >= 0.78 and eff_fps >= 22.0:
+        return "Mode B — Silky 30fps Smooth (zero global posterize)"
+    if fps_spread >= 6.5 and (14.0 <= eff_fps <= 22.0):
+        return "Mode D — Selective Mixed Cadence (12fps dioramas + 24-30fps FX/UI)"
+    if eff_fps <= 14.2 and h3_ratio >= 0.20:
+        return "Mode C — 12fps Post-Blur Puppet/Collage (alternating 2f/3f holds)"
+    if 13.5 <= eff_fps <= 17.5 and h2_ratio >= 0.40:
+        return "Mode A — 15fps Hybrid Editorial Post-Blur (consistent 2f holds)"
+    return f"Custom Hybrid ({eff_fps} eff. fps)"
+
+
+def analyze_video(path: Path, out_root: Path, sheet_fps: int = 6) -> dict:
     name = path.stem
     vout = out_root / name
     vout.mkdir(parents=True, exist_ok=True)
@@ -32,6 +52,7 @@ def analyze_video(path: Path, out_root: Path, sheet_fps: int = 4) -> dict:
         )
     )
     vstream = next((s for s in probe["streams"] if s["codec_type"] == "video"), {})
+    astream = next((s for s in probe["streams"] if s["codec_type"] == "audio"), None)
     dur = float(probe["format"]["duration"])
     num, den = map(float, vstream.get("r_frame_rate", "30/1").split("/"))
     fps = num / den if den else 30.0
@@ -71,12 +92,12 @@ def analyze_video(path: Path, out_root: Path, sheet_fps: int = 4) -> dict:
             sheet.save(spath, quality=88)
             sheets.append(str(spath))
 
-    # 2. Frame-by-frame Optical Flow, HSV cuts, effective FPS, sharpness, and 1Hz HEX palettes
+    # 2. Frame-by-frame Optical Flow, HSV cuts, step-hold cadence, sharpness, and 1Hz HEX palettes
     cap = cv2.VideoCapture(str(path))
     prev_gray = None
     prev_hist = None
     idx = 0
-    mads, flows, laplacians, cuts, palette_timeline = [], [], [], [], []
+    mads, flows, flow_dirs, laplacians, cuts, palette_timeline = [], [], [], [], [], []
 
     while True:
         ret, frame = cap.read()
@@ -101,6 +122,7 @@ def analyze_video(path: Path, out_root: Path, sheet_fps: int = 4) -> dict:
             flow = cv2.calcOpticalFlowFarneback(prev_gray, gray, None, 0.5, 2, 11, 2, 5, 1.1, 0)
             mag = np.sqrt(flow[..., 0] ** 2 + flow[..., 1] ** 2)
             flows.append((idx, round(t, 3), round(float(np.median(mag)), 2), round(float(np.percentile(mag, 90)), 2)))
+            flow_dirs.append((round(float(np.mean(flow[..., 0])), 2), round(float(np.mean(flow[..., 1])), 2)))
 
         if idx % max(1, int(round(fps))) == 0:
             rgb = cv2.cvtColor(small, cv2.COLOR_BGR2RGB).reshape(-1, 3).astype(np.float32)
@@ -118,25 +140,61 @@ def analyze_video(path: Path, out_root: Path, sheet_fps: int = 4) -> dict:
     near_dup = sum(1 for m in mads if m < 0.8)
     eff_fps = round(fps * (1.0 - near_dup / max(1, len(mads))), 1)
 
+    # Step-hold histogram (distinguishes 30fps vs 15fps vs 12fps vs selective mixed)
+    holds, cur = [], 0
+    for m in mads:
+        if m < 0.8:
+            cur += 1
+        else:
+            holds.append(cur + 1)
+            cur = 0
+    hold_hist = {}
+    for h_len in holds:
+        k = min(h_len, 6)
+        hold_hist[k] = hold_hist.get(k, 0) + 1
+
+    # Per-5s effective FPS (exposes selective cadence changes across acts)
+    win_fps = []
+    step = int(round(fps * 5))
+    for s in range(0, len(mads), step):
+        seg = mads[s : s + step]
+        if not seg:
+            continue
+        nd = sum(1 for m in seg if m < 0.8)
+        win_fps.append({"t_start": round(s / fps, 1), "eff_fps": round(fps * (1.0 - nd / len(seg)), 1)})
+
+    cadence_mode = classify_cadence(eff_fps, hold_hist, win_fps)
+
     cut_times = [0.0] + [c["t"] for c in cuts] + [dur]
     shot_durs = [round(cut_times[i + 1] - cut_times[i], 2) for i in range(len(cut_times) - 1)]
     p90s = [f[3] for f in flows]
 
     peaks = []
-    for i in range(2, len(flows) - 2):
-        if flows[i][3] > 7.5 and flows[i][3] == max(flows[j][3] for j in range(i - 2, i + 3)):
-            peaks.append({
-                "t": flows[i][1],
-                "peak_p90": flows[i][3],
-                "curve_window": [flows[j][3] for j in range(max(0, i - 4), min(len(flows), i + 7))],
-            })
+    for i in range(4, len(flows) - 7):
+        if flows[i][3] > 7.5 and flows[i][3] == max(flows[j][3] for j in range(i - 4, i + 5)):
+            t_ev = flows[i][1]
+            if not peaks or (t_ev - peaks[-1]["t"]) >= 1.0:
+                peaks.append({
+                    "t": t_ev,
+                    "peak_p90": flows[i][3],
+                    "curve_window": [flows[j][3] for j in range(max(0, i - 4), min(len(flows), i + 7))],
+                    "mean_dx_dy": flow_dirs[i],
+                })
 
     return {
         "source": str(path),
         "resolution": [w, h],
         "fps": round(fps, 3),
         "effective_fps": eff_fps,
+        "cadence_mode": cadence_mode,
+        "step_hold_histogram": {str(k): v for k, v in sorted(hold_hist.items())},
+        "eff_fps_by_5s": win_fps,
         "duration_s": round(dur, 3),
+        "audio": {
+            "codec": astream.get("codec_name"),
+            "sample_rate": astream.get("sample_rate"),
+            "channels": astream.get("channels"),
+        } if astream else None,
         "beats_count": len(shot_durs),
         "median_beat_s": round(float(np.median(shot_durs)), 2) if shot_durs else 0,
         "shot_durs": shot_durs,
@@ -155,10 +213,10 @@ def analyze_video(path: Path, out_root: Path, sheet_fps: int = 4) -> dict:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Forensic frame-by-frame reference video analyzer.")
+    parser = argparse.ArgumentParser(description="Forensic frame-by-frame reference video analyzer (v2.0).")
     parser.add_argument("--inputs", nargs="+", required=True, help="One or more MP4 video paths.")
     parser.add_argument("--outdir", required=True, help="Output directory for sheets and JSON report.")
-    parser.add_argument("--sheet-fps", type=int, default=4, help="Contact sheet sampling FPS (default: 4).")
+    parser.add_argument("--sheet-fps", type=int, default=6, help="Contact sheet sampling FPS (default: 6).")
     args = parser.parse_args()
 
     out_root = Path(args.outdir)
@@ -168,7 +226,10 @@ def main():
         p = Path(inp)
         res = analyze_video(p, out_root, sheet_fps=args.sheet_fps)
         report[p.stem] = res
-        print(f"[OK] {p.name}: {res['duration_s']}s | effFPS={res['effective_fps']} | beats={res['beats_count']} (med {res['median_beat_s']}s) | sheets={len(res['contact_sheets'])}")
+        print(
+            f"[OK] {p.name}: {res['duration_s']}s | effFPS={res['effective_fps']} | "
+            f"{res['cadence_mode']} | beats={res['beats_count']} (med {res['median_beat_s']}s) | sheets={len(res['contact_sheets'])}"
+        )
 
     out_json = out_root / "curves_and_palettes.json"
     out_json.write_text(json.dumps(report, indent=2), encoding="utf-8")

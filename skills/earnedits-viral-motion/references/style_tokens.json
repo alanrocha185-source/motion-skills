@@ -29,6 +29,34 @@
       "avg_beat_s": 2.81,
       "subtle_drift_pct": 48.0,
       "whip_burst_pct": 6.7
+    },
+    "v4_mona_lisa_puppet_theater": {
+      "resolution": [720, 1280],
+      "container_fps": 30,
+      "effective_fps": 12.9,
+      "posterize_time_fps": 12,
+      "step_hold_pattern": "alternating 2-frame and 3-frame holds (30/12 = 2.5)",
+      "median_beat_s": 2.48,
+      "whip_burst_pct": 9.6
+    },
+    "v5_sequoia_25d_dark_grid": {
+      "resolution": [592, 1056],
+      "container_fps": 30,
+      "effective_fps": 25.2,
+      "posterize_time_fps": null,
+      "step_hold_pattern": "96%+ 1-frame updates (pure silky 30fps)",
+      "median_beat_s": 1.35,
+      "subtle_drift_pct": 48.3,
+      "whip_burst_pct": 10.2
+    },
+    "v6_odyssey_hybrid_cinema_diorama": {
+      "resolution": [720, 1280],
+      "container_fps": 30,
+      "effective_fps": 17.4,
+      "posterize_time_fps": "selective (12fps dioramas / 24-30fps sparkles, ribbons, UI outro)",
+      "median_beat_s": 2.60,
+      "subtle_drift_pct": 36.1,
+      "whip_burst_pct": 6.4
     }
   },
   "speed_graph_curves": {
@@ -114,6 +142,37 @@
       "cutting_mat_green": ["#1A2F29", "#326849", "#4B8A63"],
       "slate_spotlight_blue": ["#17232D", "#4D636D", "#A6C3CB"],
       "charcoal_orbit": ["#141512", "#252129", "#241B82", "#5854A6"]
+    },
+    "pillar4_renaissance_puppet_theater": {
+      "walnut_atelier_wood": ["#150C07", "#392519", "#5C3B25", "#896143"],
+      "parchment_diagram": ["#291B10", "#634930", "#856746", "#AB8A63", "#CDA17C"],
+      "louvre_corridor": ["#0A0401", "#221207", "#3E2A18", "#7D6246"],
+      "accents": {
+        "blood_crimson_ink": "#8C1A12",
+        "candle_flame_glow": "#FF5A1F",
+        "dusty_slate_plaque": "#4A5659",
+        "fog_wipe_gray": "#C8C6C2"
+      }
+    },
+    "pillar5_25d_dark_grid_doc": {
+      "obsidian_square_grid": ["#000000", "#050805", "#121711", "#343D2C"],
+      "money_floor_emerald": ["#22230F", "#485E27", "#5BA540", "#6CAF4A"],
+      "amber_monument_sign": ["#181817", "#565B5A", "#CB8B3B"],
+      "cyber_circuit_finale": ["#032A22", "#1F9971", "#C8A73D", "#FEFEFE"],
+      "accents": {
+        "sequoia_green": "#2F9E44",
+        "magic_sparkle_gold": "#E6B84C",
+        "chrome_rgb_fringe": "#FF3B30"
+      }
+    },
+    "pillar6_hybrid_cinema_diorama": {
+      "noir_hallway": ["#161414", "#3F3C3A", "#7D7A78"],
+      "brushed_paper_cleanser": ["#A0A0A0", "#AFADAE", "#BBBABB"],
+      "warm_oscar_stage": ["#211616", "#48312D", "#805B4E"],
+      "cold_backlash_steel": ["#181719", "#3D383C", "#726C70"],
+      "retro_kodachrome_cinema": ["#39322C", "#88604E", "#61818A", "#D9793B"],
+      "stone_chamber_highlighter": ["#141212", "#373231", "#988E16"],
+      "walnut_flatlay_outro": ["#151213", "#5B3224", "#885D4A"]
     }
   },
   "typography": {

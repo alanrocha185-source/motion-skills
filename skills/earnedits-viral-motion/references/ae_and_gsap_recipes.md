@@ -73,3 +73,43 @@ Copy-paste engineering blueprints for the highest-impact EarnEdits motion device
   ```powershell
   ffmpeg -y -i out_smooth30.mp4 -vf "fps=15,fps=30" -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a copy out_hybrid15.mp4
   ```
+
+---
+
+## 10. Mode C (`12 fps` Post-Blur Puppet Theater) & Mode D (Selective Per-Layer Cadence)
+- **Mode C (12fps Post-Blur Master — *Mona Lisa* look):**
+  - Animate ALL transforms, puppet limbs, camera whips, and motion blur smoothly at `30fps` (`Shutter 240°`), then apply `Posterize Time = 12` on the top Adjustment Layer (or FFmpeg `-vf "fps=12,fps=30"`). Produces the signature alternating `2-frame / 3-frame` tactile stop-motion rhythm *without* losing silky motion blur on whips.
+- **Mode D (Selective Cadence Mixing — *The Odyssey* look):**
+  - Put narrative diorama precomps (cutout subjects, Z3 walkers, speech bubbles) inside a `Precomp_Diorama` with `Posterize Time = 12`.
+  - Keep **optical FX** (4-point paparazzi sparkles, `Trim Paths` neon ribbon wraps, rack-focus blur blooms) and **clean UI/flat-lay outros** OUTSIDE that precomp at native `30fps`.
+
+---
+
+## 11. 3D Figure-8 Ribbon Wrap Around Rotoscoped Subject (In-Front + Behind)
+1. Prepare the rotoscoped subject (`Subject_Roto_RGBA`, `Z = 0`).
+2. Create TWO identical copies of the animated neon `Trim Paths` path (`#988E16`, 3–5px stroke + subtle outer glow):
+   - `Ribbon_Front` placed **above** `Subject_Roto_RGBA`, masked with feathered polygons only over the crossing segments that pass in front of the torso.
+   - `Ribbon_Back` placed **below** `Subject_Roto_RGBA` (unmasked, so the subject naturally occludes the back passes).
+3. Drive both `strokeDashoffset` / `Trim Paths End` from the exact same `0 → 100%` GSAP (`power3.inOut`) or AE driver so the ribbon continuously orbits in 3D around the body.
+
+---
+
+## 12. Rotoscoped B&W Hand/Device with Giant Colored Logos Passing Behind (Pillar 5)
+1. Run `cutout_and_roto.py roto --input hand_phone.mp4 --outdir ./roto_hand --model u2net_human_seg --erode 1 --temporal-window 3`.
+2. Layer Stack (Top → Bottom):
+   - `Z2`: `Hand_Phone_Roto` (desaturated B&W `Saturation -100`, slight contrast boost, soft drop shadow).
+   - `Z1`: Giant full-color app logos (`scale 160–220%`, `Gaussian Blur 6–10px`) sliding horizontally `x: +900 → -900` (`SILKY_CAMERA_GLIDE`, `0.75s` each).
+   - `Z0`: Pure Obsidian Square Grid (`#050805` + `1px` `rgba(255,255,255,0.06)` 48px CSS/shape grid).
+
+---
+
+## 13. Single-Stage Emotional Color-Grade Flip (Warm Gold ↔ Cold Steel)
+- Keep identical camera framing & background architecture.
+- Prepare two pre-graded layer groups (`Stage_Warm_Gold` with happy/holding cutout + clapping Z3 hands; `Stage_Cold_Steel` with facepalm cutout + pointing Z3 hands).
+- Across a `0.20s` (6-frame) transition window, slam a directional/radial blur peak (`0 → 26px → 0`, `expo.inOut`), micro-zoom punch (`scale 1.0 → 1.06 → 1.0`), and hard-swap visibility right at the peak blur frame (`t + 0.10s`) while `30fps` 4-point flash sparkles keep popping seamlessly across the cut.
+
+---
+
+## 14. Physical Unrolling Scroll UI & Double-Door Push-Through (Pillar 4)
+- **Unrolling Scroll:** Place the live UI precomp inside a centered `overflow: hidden` / `Track Matte` container whose `width` expands `0 → 640px` (`expo.out`, `0.85s`) in exact lockstep with `Left_Roller_Hand` (`x: 0 → -320px`) and `Right_Roller_Hand` (`x: 0 → +320px`).
+- **Double-Door Push-Through:** Set `Left_Door` anchor at its left hinge (`transform-origin: left center`), `Right_Door` anchor at its right hinge (`right center`), split the parchment title note into left/right halves parented to each door, and animate `rotationY: 0 → ±105°` (`expo.inOut`) as the 3D camera pushes Z forward (`scale 1.0 → 2.6x` + DoF blur peak `0 → 16px → 0`) into the scene behind the doors.
