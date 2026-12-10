@@ -20,12 +20,16 @@ Instead of copying any single reference brand's colors or layouts, our signature
    - Huge tight-tracked display headlines (`1–4` punchy words, `tabular-nums` for counters) layered *behind* and *in front of* cutouts/3D hardware, accented by subtle micro-HUD technical metadata (`24-BIT · 52dB · 48H`) for editorial authority—never PowerPoint bullet boxes or paragraphs.
 5. **Deterministic Directional Motion Blur in 3D:**
    - HyperFrames auto-blur disables itself when 3D transforms are active (`fp=threeD`). Always wire SVG directional filters (`#mb-x`, `#mb-y`, `#mb-diag` with `<feGaussianBlur stdDeviation="dx dy">`) driven deterministically by GSAP `onUpdate` at velocity peaks (`AGGRESSIVE_S_CURVE`, `MATCH_VELOCITY_EXIT`).
-6. **Anti-Clone Rule (5-Axis Bespoke Matrix):** Every new concept MUST pick fresh values across:
-   - **Axis 1 (Palette):** Dark anchor + Electric accent + Warm cleanser (never reuse LATAM crimson/indigo unless it's LATAM).
-   - **Axis 2 (Cutout + Contour Echo):** Product silhouette + what the echo represents (soundwaves, speed rings, heat ripples, shockwaves).
-   - **Axis 3 (Bespoke 3D Hardware):** Custom Three.js object(s) beyond generic phones (smart hardware, metallic pass cards, 3D rings, capsules, consoles, wearables).
-   - **Axis 4 (Kinetic Type Personality):** Condensed brutalist / geometric wide / editorial serif contrast.
-   - **Axis 5 (Continuity Chain):** How Scene N physically morphs into Scene N+1 (zero lazy opacity fades).
+6. **Anti-Clone & Anti-Template-Repetition Law (6 Structural Archetypes):**
+   Changing only the palette and product while reusing the same scene sequence (`Cutout Contour Echo → 3D Phone Macro Click → 180° Card Flip → 3D CTA Card Click`) and the same layout (`top-left HUD + top-left 2-line title + centered object`) makes different clients look like clones of each other.
+   **MANDATORY RULE:** Before writing any new beat sheet, pick a **FRESH Structural Archetype** (NEVER repeat the same archetype two projects in a row) AND mix at least **4 distinct layout grids** across the spot:
+   - **Archetype A — Hardware & App 3D Orbit:** 3D phone macro + 180° metallic card flip (use ONLY for apps/fintech/tech).
+   - **Archetype B — Kinetic Bento Grid & Split-Screen:** Animated 2×2 / 3-panel Bento pullbacks, 50/50 horizontal/vertical split wipes, products smashing across grid dividers (ZERO phone/card clichés).
+   - **Archetype C — Continuous Physical Object / Gravity Chain:** One hero product physically drops, bounces, packs into a box/bag, rides a vehicle, and lands in-hand across scenes (inspired by physical chain choreography).
+   - **Archetype D — Giant Kinetic Typography + Behind-Subject Cutout/Roto:** Full-bleed giant words filling 70%–90% of the canvas with product cutouts or rotoscoped video popping *in front of* the typography (ZERO tiny top-left HUD bars).
+   - **Archetype E — Pure 3D Product Studio & Macro Lighting:** Sculpted 3D product turnarounds, orbiting benefit callouts, dramatic light sweeps, zero generic UI cards.
+   - **Archetype F — Editorial Lifestyle + Tactile Stamp Commercial:** Full-bleed real photography/video scenes with bold diagonal slashes, tactile offer stamps, and fast rhythmic match-cuts.
+   - **Layout Rotation Rule:** Never reuse `top HUD + top-left title + center object + bottom caption` on consecutive scenes. Alternate between: full-bleed centered type, 50/50 split-screen, diagonal slash divide, behind-subject giant type, 2×2 Bento grid, and full-bleed photo macro.
 
 ---
 
